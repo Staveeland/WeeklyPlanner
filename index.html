@@ -29,7 +29,7 @@
   "@type": "MobileApplication",
   "name": "Familiekalender",
   "alternateName": "Family Calendar",
-  "operatingSystem": "iOS",
+  "operatingSystem": "iOS, Android",
   "applicationCategory": "LifestyleApplication",
   "description": "Hele familiens planer, gjøremål, middager og handleliste i én app. Magisk import av ukeplaner og skoleskriv, Spond- og jobbkalendere, gjøremål med stjerner, middagsplan og ønskelister.",
   "installUrl": "https://apps.apple.com/app/id6705137677",
@@ -84,6 +84,7 @@
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
   .badge { display: inline-block; line-height: 0; border-radius: 12px; }
   .badge img { height: 56px; width: auto; }
+  .play-link { display: inline-flex; align-items: center; height: 56px; padding: 0 24px; border-radius: 12px; background: var(--text); color: var(--bg); font-weight: 700; text-decoration: none; }
   .badge .on-dark { display: none; }
   @media (prefers-color-scheme: dark) {
     .badge .on-light { display: none; }
@@ -166,7 +167,8 @@
           <img class="on-light" src="img/app-store-no.svg" alt="Last ned fra App Store" data-badge="black">
           <img class="on-dark" src="img/app-store-no-white.svg" alt="Last ned fra App Store" data-badge="white">
         </a>
-        <span class="cta-note" data-i18n="note">Gratis i 7 dager · iPhone, iPad og Apple Watch</span>
+        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.tilmiddag.familycalendar" data-i18n="play">Hent på Google Play</a>
+        <span class="cta-note" data-i18n="note">Gratis i 7 dager · iPhone, iPad, Apple Watch og Android</span>
       </div>
     </div>
     <div class="hero-shot">
@@ -268,11 +270,11 @@
       <h2 id="faq-title" data-i18n="faqTitle">Spørsmål og svar</h2>
       <details>
         <summary data-i18n="q1">Må alle i familien ha iPhone?</summary>
-        <p data-i18n="a1">Appen finnes for iPhone og iPad, med widgets og en app for Apple Watch. Barn og besteforeldre uten telefon kan likevel være med i familien, og andre kan følge planene i sin egen kalender (for eksempel Google eller Outlook) med en kalenderlenke.</p>
+        <p data-i18n="a1">Nei. Appen finnes for iPhone, iPad og Android, og alle ser den samme kalenderen. Begge har widgeter, og det er også en app for Apple Watch. Barn og besteforeldre uten telefon kan likevel være med i familien, og andre kan følge planene i sin egen kalender (for eksempel Google eller Outlook) med en kalenderlenke.</p>
       </details>
       <details>
         <summary data-i18n="q2">Hva koster det?</summary>
-        <p data-i18n="a2">Du prøver alt gratis i 7 dager. Etterpå velger du månedlig eller årlig abonnement i appen. Med Apples Familiedeling gjelder ett abonnement for opptil seks i familien.</p>
+        <p data-i18n="a2">Du prøver alt gratis i 7 dager. Etterpå velger du månedlig eller årlig abonnement i appen. Ett abonnement gjelder for hele familien, enten det er kjøpt på iPhone eller Android.</p>
       </details>
       <details>
         <summary data-i18n="q3">Fungerer det med Spond og skolen?</summary>
@@ -299,6 +301,7 @@
           <img class="on-light" src="img/app-store-no.svg" alt="Last ned fra App Store" data-badge="black">
           <img class="on-dark" src="img/app-store-no-white.svg" alt="Last ned fra App Store" data-badge="white">
         </a>
+        <a class="play-link" href="https://play.google.com/store/apps/details?id=com.tilmiddag.familycalendar" data-i18n="play">Hent på Google Play</a>
       </div>
     </div>
   </section>
@@ -323,7 +326,8 @@ if (!NB) {
     h1a: "One family.",
     h1b: "One calendar.",
     lead: "Plans, chores, dinners and the shopping list for the whole family – the kids and the dog included. Snap the weekly plan from school, and the events are added for you.",
-    note: "Free for 7 days · iPhone, iPad and Apple Watch",
+    play: "Get it on Google Play",
+    note: "Free for 7 days · iPhone, iPad, Apple Watch and Android",
     galleryTitle: "See what it looks like",
     galleryLead: "Calm and simple – with a colour for everyone in the family.",
     featuresTitle: "Everything the family needs – in one place",
@@ -361,9 +365,9 @@ if (!NB) {
     t3: "With the weather from the Norwegian Meteorological Institute on every day.",
     faqTitle: "Questions and answers",
     q1: "Does everyone need an iPhone?",
-    a1: "The app is for iPhone and iPad, with widgets and an Apple Watch app. Children and grandparents without a phone can still be part of the family, and others can follow the plans in their own calendar (Google or Outlook, for example) with a calendar link.",
+    a1: "No. The app is for iPhone, iPad and Android, and everyone sees the same calendar. Both have widgets, and there is an Apple Watch app too. Children and grandparents without a phone can still be part of the family, and others can follow the plans in their own calendar (Google or Outlook, for example) with a calendar link.",
     q2: "What does it cost?",
-    a2: "You try everything free for 7 days. After that you choose a monthly or yearly subscription in the app. With Apple's Family Sharing, one subscription covers up to six in the family.",
+    a2: "You try everything free for 7 days. After that you choose a monthly or yearly subscription in the app. One subscription covers the whole family, whether it is bought on iPhone or Android.",
     q3: "Does it work with our sports club and school?",
     a3: "Yes. Calendars on your iPhone – from sports clubs, work and school – are brought in and kept up to date by themselves. Snap weekly plans and letters from school, and the app finds the events.",
     q4: "Can the kids have their own profile?",

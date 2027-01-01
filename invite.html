@@ -90,6 +90,7 @@
     .badge .on-light { display: none; }
     .badge .on-dark { display: block; }
   }
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
   .open-app { display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: var(--button-bg); color: var(--button-text); font-weight: 700; text-decoration: none; }
 
   .small { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
@@ -112,12 +113,13 @@
 
   <ol class="steps">
     <li><div><strong id="s1">Last ned Familiekalender</strong>
-      <p id="s1text">For iPhone og iPad. Har du appen allerede? Gå til steg 2.</p>
-      <a class="badge" id="store" href="https://apps.apple.com/app/id6705137677">
+      <p id="s1text">For iPhone, iPad og Android. Har du appen allerede? Gå til steg 2.</p>
+      <div class="stores"><a class="badge" id="store" href="https://apps.apple.com/app/id6705137677">
         <img class="on-light" src="img/app-store-no.svg" alt="Last ned fra App Store" data-badge="black">
         <img class="on-dark" src="img/app-store-no-white.svg" alt="Last ned fra App Store" data-badge="white">
-      </a></div></li>
-    <li><div><strong id="s2">Åpne appen og logg inn med Apple</strong>
+      </a>
+      <a class="open-app" id="play" href="https://play.google.com/store/apps/details?id=com.tilmiddag.familycalendar">Hent på Google Play</a></div></div></li>
+    <li><div><strong id="s2">Åpne appen og logg inn</strong>
       <p id="s2text">Vent til du er inne i appen. Gå deretter tilbake til denne invitasjonen.</p></div></li>
     <li><div><strong id="s3">Kom tilbake hit og bli med</strong>
       <p id="s3text">Trykk «Bli med i familien» og bekreft i appen. Invitasjonskoden følger med automatisk.</p>
@@ -150,8 +152,9 @@ const T = NB ? {
   copy: "Copy the code",
   copied: "Code copied",
   s1: "Download Family Calendar",
-  s1text: "For iPhone and iPad. Already have the app? Go to step 2.",
-  s2: "Open the app and sign in with Apple",
+  s1text: "For iPhone, iPad and Android. Already have the app? Go to step 2.",
+  play: "Get it on Google Play",
+  s2: "Open the app and sign in",
   s2text: "Wait until you are signed in. Then return to this invitation.",
   s3: "Come back here and join",
   s3text: "Tap ‘Join the family’ and confirm in the app. Your invitation code is included automatically.",
@@ -165,7 +168,7 @@ if (!NB) {
   document.title = T.pageTitle;
   for (const [id, key] of [["title", "title"], ["name", "name"], ["lead", "lead"], ["code-label", "codeLabel"],
                            ["code-help-title", "codeHelpTitle"], ["code-help", "codeHelp"], ["copy", "copy"], ["s1", "s1"], ["s1text", "s1text"], ["s2", "s2"], ["s2text", "s2text"],
-                           ["s3", "s3"], ["s3text", "s3text"], ["open", "open"]]) {
+                           ["s3", "s3"], ["s3text", "s3text"], ["open", "open"], ["play", "play"]]) {
     document.getElementById(id).textContent = T[key];
   }
   document.getElementById("more").innerHTML = T.more;
@@ -173,6 +176,19 @@ if (!NB) {
     img.src = img.dataset.badge === "white" ? "img/app-store-en-white.svg" : "img/app-store-en.svg";
     img.alt = "Download on the App Store";
   });
+}
+
+// Each phone sees its own shop; a computer shows both.
+const ANDROID = /Android/i.test(navigator.userAgent);
+const APPLE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (ANDROID) {
+  document.getElementById("store").hidden = true;
+  document.getElementById("s1text").textContent = NB ? "Har du appen allerede? Gå til steg 2." : "Already have the app? Go to step 2.";
+  document.getElementById("s2").textContent = NB ? "Åpne appen og logg inn med Google" : "Open the app and sign in with Google";
+} else if (APPLE) {
+  document.getElementById("play").hidden = true;
+  document.getElementById("s1text").textContent = NB ? "Har du appen allerede? Gå til steg 2." : "Already have the app? Go to step 2.";
+  document.getElementById("s2").textContent = NB ? "Åpne appen og logg inn med Apple" : "Open the app and sign in with Apple";
 }
 
 // The provider token from App Store Connect (App Analytics → Campaigns) counts downloads from invites.
@@ -187,7 +203,11 @@ if (code) {
   document.getElementById("code").textContent = code;
   document.getElementById("code-card").hidden = false;
   const open = document.getElementById("open");
-  open.href = "weeklyplanner://invite?code=" + encodeURIComponent(code);
+  // On Android the same link, which opens Google Play when the app is not there yet.
+  open.href = ANDROID
+    ? "intent://invite?code=" + encodeURIComponent(code) + "#Intent;scheme=weeklyplanner;package=com.tilmiddag.familycalendar;S.browser_fallback_url=" +
+      encodeURIComponent(document.getElementById("play").href) + ";end"
+    : "weeklyplanner://invite?code=" + encodeURIComponent(code);
   open.hidden = false;
   document.getElementById("copy").addEventListener("click", async () => {
     try {
